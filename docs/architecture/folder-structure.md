@@ -27,7 +27,7 @@ last_verified: 2026-11-22
 │   ├── mvvm-architecture/SKILL.md
 │   ├── test-policy/SKILL.md
 │   ├── git-commit/SKILL.md
-│   └── parallel/SKILL.md             # 역할 분해·병렬 실행·병합 (D-Hall 회차 포함)
+│   └── parallel/SKILL.md             # 역할 분해·병렬 실행·병합
 ├── .claude/skills/<name>/SKILL.md -> ../../../.codex/skills/<name>/SKILL.md
 ├── .codex/agents/bmv-<역할>.md       # canonical 역할 정의 (planner·designer·frontend·backend·prompt-engineer)
 ├── .claude/agents/bmv-<역할>.md -> ../../.codex/agents/bmv-<역할>.md

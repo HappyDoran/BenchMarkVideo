@@ -88,10 +88,6 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 
 디자인과 프론트는 같은 View 파일을 쓰므로 순서대로 진행한다. README.md·docs/DEVELOPMENT.md·TECH_RULES.md·AGENTS.md·검사 스크립트 같은 공통 파일은 변경한 역할이 자기 사실만 고치고, 겹치는 변경은 병합 담당이 정리한다.
 
-<!-- board:start -->
-역할 사이의 요청·답은 제품 저장소가 아니라 공유칸 D-Hall(`~/Develop/D-Hall/projects/benchmarkvideo/`)에 둔다. 역할마다 worktree·브랜치가 갈라져 있어도 병합 전에 서로 요청을 볼 수 있게 하기 위해서다. D-Hall 이름은 역할 5종, 병합 담당 `lead`, 공통 저장소 세션 `design-hub`·`template-hub`, 사람 `user`이고 `user`는 사람이 내리는 결정에만 쓴다. 사용법은 각 역할 정의의 「공유칸」 절과 parallel이 소유한다.
-<!-- board:end -->
-
 ## 작업 흐름
 
 1. **범위 분리.** 동작 변경 / 구조 변경 / 파라미터 튜닝 / 문서 변경 중 무엇인지, 실기기 확인이 필요한지.
