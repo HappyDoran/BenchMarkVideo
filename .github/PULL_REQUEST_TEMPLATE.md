@@ -7,7 +7,7 @@
 
 - 단위 테스트 (`docs/DEVELOPMENT.md` 검증 절 1):
 - 실기기 타깃 컴파일 (검증 절 2):
-- `scripts/check-structure.sh`:
+- `pnpm check` (구조 검사·harness 테스트):
 - 실기기 수동 매트릭스 (`기기 × 시나리오 × 결과`, 런타임 변경 시):
 - 실행하지 못한 검증과 이유:
 

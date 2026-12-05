@@ -1,7 +1,21 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+.data/
+uploads/
+.private/
+*.log
+.DS_Store
+
 # Xcode
 xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
 *.moved-aside
-.DS_Store

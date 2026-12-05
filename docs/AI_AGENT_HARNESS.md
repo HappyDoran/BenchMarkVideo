@@ -19,7 +19,7 @@ last_verified: 2026-12-06
   → 실제 코드·빌드 설정으로 현재 상태 확인
   → 작업 유형에 맞는 skill 적용
   → 코드·소유 문서 변경
-  → 단위 테스트 + 컴파일 + scripts/check-structure.sh + 실기기 수동 확인
+  → 단위 테스트 + 컴파일 + pnpm check + 실기기 수동 확인
   → LLM 제안 기각·수정 사례를 LLM_REPORT.md에 즉시 기록
   → 커밋 본문에 결정 이유와 검증 증거 보존 (commit-msg·pre-commit hook이 형식·구조 검사 강제)
   → NEXT_SESSION.md에 다음 순서만 남김
@@ -50,7 +50,7 @@ last_verified: 2026-12-06
 
 ## 권위와 사실 판정 순서
 
-1. 실행 가능한 계약 — 소스 코드, `project.pbxproj` 빌드 설정, `scripts/check-structure.sh`.
+1. 실행 가능한 계약 — 소스 코드, `project.pbxproj` 빌드 설정, `pnpm check`.
 2. `TECH_RULES.md`.
 3. `AGENTS.md` 문서 맵의 소유 문서.
 4. `AGENTS.md`의 작업 흐름과 절대 금지.
@@ -64,7 +64,7 @@ Codex   → AGENTS.md → .codex/skills/<skill>/SKILL.md
 Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.md (symlink) → .codex/skills/<skill>/SKILL.md
 ```
 
-복사본은 두지 않는다. `scripts/check-structure.sh`가 두 symlink가 정확한 대상을 가리키는지 검사한다.
+복사본은 두지 않는다. `pnpm check`가 두 symlink가 정확한 대상을 가리키는지 검사한다.
 
 ## Skill별 역할
 
@@ -96,13 +96,13 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 3. **구현 근거 조사.** 문서보다 코드 우선. 상수 값은 `Model/` 파일의 `static let`이 정본.
 4. **계층 결정.** `mvvm-architecture`로 위치를 정하고, `test-policy`로 검증 계층을 정한다.
 5. **코드·문서 동시 변경.** 파라미터가 바뀌면 `DESIGN.md`, 파일이 옮겨지면 `folder-structure.md`, LLM 제안을 고쳤으면 `LLM_REPORT.md`.
-6. **검증.** `xcodebuild test`, 컴파일, `scripts/check-structure.sh`, 런타임 변경 시 실기기 매트릭스.
+6. **검증.** `xcodebuild test`, 컴파일, `pnpm check`, 런타임 변경 시 실기기 매트릭스.
 7. **커밋.** `git-commit` 규칙. 검증 결과와 미검증 항목을 본문에.
 8. **인계.** 세션을 끝낼 때 `NEXT_SESSION.md`에 다음 순서(사용자 확인 / 에이전트 할 일)만 남기고 끝낸 항목은 지운다. 상태와 완료 조건은 소유 문서가 가진다.
 
 ## 자동 검증 체계
 
-`scripts/check-structure.sh`가 검사하는 것:
+`pnpm check`가 검사하는 것:
 
 | 범주 | 검사 |
 | --- | --- |
@@ -117,7 +117,7 @@ View·ViewModel 타입과 Model 객체(class·actor) 목록은 각 폴더의 최
 
 | hook | 검사 |
 | --- | --- |
-| `pre-commit` | `scripts/check-structure.sh` 실행, 실패하면 커밋 중단 |
+| `pre-commit` | `pnpm check` 실행, 실패하면 커밋 중단 |
 | `commit-msg` | 제목 `<type>: <요약> [<주체>]`(주체 `llm`·`human`·`llm+human`), 본문 존재, `Co-Authored-By`·`Claude-Session` 트레일러 금지 (`git-commit` skill). `Merge`·`Revert`·`fixup!`·`squash!` 제목은 건너뜀 |
 
 단위 테스트와 컴파일은 시간이 걸려 hook에 넣지 않는다. 검사는 grep 기반이다. 간접 참조, 의미적 위반, 큐 밖에서의 상태 접근은 잡지 못한다 — 그것은 `TECH_RULES.md` 금지 표와 리뷰가 담당한다.

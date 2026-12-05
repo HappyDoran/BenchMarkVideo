@@ -1,7 +1,7 @@
 ---
 title: BenchMarkVideo 기술 스택과 구현 규칙
 kind: rule
-last_verified: 2026-12-05
+last_verified: 2026-12-06
 ---
 
 # 기술 스택 및 구현 규칙
@@ -65,7 +65,7 @@ ARView(RealityKit) ─ session ─► ARSessionManager (delegateQueue: scan.proc
 
 ## 5. 구현 금지 사항
 
-각 금지에는 기술적 이유와 허용 예외를 함께 적는다 — 이유 없는 규칙은 다음 작업자가 되돌린다. 기계 검사 가능한 항목은 `scripts/check-structure.sh`가 잡는다.
+각 금지에는 기술적 이유와 허용 예외를 함께 적는다 — 이유 없는 규칙은 다음 작업자가 되돌린다. 기계 검사 가능한 항목은 `scripts/check-swift.sh`가 잡는다.
 
 | 금지 | 이유 | 허용 예외 |
 | --- | --- | --- |

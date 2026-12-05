@@ -17,7 +17,7 @@ App  →  View  →  ViewModel  →  Model
 - Model → ViewModel 출력은 `ARSessionManager.outputs`(`AsyncStream<ScanOutput>`) 하나로만 흐른다. 새 출력이 필요하면 콜백을 추가하지 말고 `ScanOutput` case를 추가한다.
 - `ViewModel`은 `Model`을 소유·호출하고 `View`를 모른다. `SwiftUI`·`UIKit`을 import하지 않는다 (`ARKit`은 세션 타입 때문에 허용).
 - `Model`은 `ViewModel`·`View`를 모른다. `SwiftUI`·`UIKit`·`Observation`을 import하지 않는다. 최상위 타입은 `nonisolated`를 명시한다.
-- 위 규칙은 `scripts/check-structure.sh`가 grep으로 검사한다. 스크립트가 잡지 못하는 위반(간접 참조 등)은 리뷰에서 본다.
+- 위 규칙은 `scripts/check-swift.sh`가 grep으로 검사한다. 스크립트가 잡지 못하는 위반(간접 참조 등)은 리뷰에서 본다.
 
 ## 무엇을 어디에 두는가
 

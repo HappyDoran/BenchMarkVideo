@@ -1,7 +1,7 @@
 ---
 title: 기술 설계 문서
 kind: design
-last_verified: 2026-11-22
+last_verified: 2026-12-06
 ---
 
 # 기술 설계 문서
@@ -34,7 +34,7 @@ ARView(RealityKit) ─ session ─► ARSessionManager (delegateQueue: scan.proc
 
 **이유.**
 
-1. **계층 경계가 곧 격리 경계다.** 이 앱의 핵심 제약은 동시성이다 — ARKit delegate는 `scan.processing` 직렬 큐에서 돌고, SwiftUI는 MainActor에서 돈다. MVVM의 세 계층이 이 두 실행 문맥에 그대로 대응한다: Model은 `nonisolated`로 큐 전용, ViewModel은 MainActor 상태 허브, View는 ViewModel만 읽는다. 폴더 이름만 보고도 "이 파일은 어느 스레드에서 도는가"를 알 수 있다. 격리 규칙을 폴더 규칙으로 바꾸면 기계 검사(`scripts/check-structure.sh`)가 가능해진다.
+1. **계층 경계가 곧 격리 경계다.** 이 앱의 핵심 제약은 동시성이다 — ARKit delegate는 `scan.processing` 직렬 큐에서 돌고, SwiftUI는 MainActor에서 돈다. MVVM의 세 계층이 이 두 실행 문맥에 그대로 대응한다: Model은 `nonisolated`로 큐 전용, ViewModel은 MainActor 상태 허브, View는 ViewModel만 읽는다. 폴더 이름만 보고도 "이 파일은 어느 스레드에서 도는가"를 알 수 있다. 격리 규칙을 폴더 규칙으로 바꾸면 기계 검사(`scripts/check-swift.sh`)가 가능해진다.
 2. **SwiftUI + `@Observable`의 기본 형태다.** View는 상태의 함수이고, 상태를 소유·발행하는 객체가 하나 필요하다. `ScanViewModel`이 그 하나다. 별도 프레임워크나 boilerplate 없이 Observation만으로 성립한다.
 3. **테스트 경계가 분명하다.** Model은 UI 프레임워크를 import하지 않는 순수 계층이라 시뮬레이터에서 단위 테스트할 수 있다 (`BenchMarkVideoTests/`, 전체 41건). 실기기 없이는 런타임을 못 보는 이 프로젝트에서, 실기기 없이도 검증 가능한 영역을 폴더로 분리해 둔 것이다.
 4. **LLM 협업에 유리하다.** 배치 규칙이 "파일이 어느 폴더에 있고 무엇을 import하면 안 되는가"라는 기계적 규칙이라 에이전트에게 강제할 수 있고, 위반이 커밋 전에 스크립트로 잡힌다. 기능 단위 폴더링(`Scan/`, `Minimap/`, `UI/`)은 어디까지가 UI이고 어디까지가 파이프라인인지 사람의 판단이 필요했다.
@@ -200,7 +200,7 @@ CPU 처리다. 프레임당 3천 점 × 10Hz = 초당 3만 점 역투영은 CPU 
 | `ScanViewModel` 출력 반영(`for await`)·전체화면 상태, SwiftUI 렌더 | MainActor |
 | RealityKit mesh 렌더 | RealityKit 내부 (관여 없음) |
 
-**이유.** 메인 스레드에서 unprojection과 비트맵 생성을 하면 SwiftUI 렌더가 막힌다(R3-1). 직렬 큐 하나면 락 없이 상태를 보호할 수 있다. 빌드 설정 `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` 아래에서 Model만 `nonisolated`로 빼 컴파일러가 경계를 검사한다. 언어 모드는 Swift 5(`SWIFT_VERSION = 5.0`) + Approachable Concurrency라 격리 위반은 오류가 아니라 경고다 — 그래서 `scripts/check-structure.sh`의 계층 검사와 리뷰가 경고를 대신 막는다. Swift 6 strict 전환은 `@preconcurrency import ARKit` 경로의 경고를 먼저 정리해야 한다.
+**이유.** 메인 스레드에서 unprojection과 비트맵 생성을 하면 SwiftUI 렌더가 막힌다(R3-1). 직렬 큐 하나면 락 없이 상태를 보호할 수 있다. 빌드 설정 `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` 아래에서 Model만 `nonisolated`로 빼 컴파일러가 경계를 검사한다. 언어 모드는 Swift 5(`SWIFT_VERSION = 5.0`) + Approachable Concurrency라 격리 위반은 오류가 아니라 경고다 — 그래서 `scripts/check-swift.sh`의 계층 검사와 리뷰가 경고를 대신 막는다. Swift 6 strict 전환은 `@preconcurrency import ARKit` 경로의 경고를 먼저 정리해야 한다.
 
 **대안.** actor로 감싸기 — `ARSessionDelegate`가 동기 콜백이라 actor hop이 프레임마다 필요해 오히려 복잡하다. `@unchecked Sendable`은 "큐 전용 접근" 규약을 전제로만 안전하며 그 규약은 `TECH_RULES.md`가 소유한다.
 

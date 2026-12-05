@@ -1,0 +1,14 @@
+{
+  "name": "bmv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "structure:check": "node scripts/check-structure.mjs && sh scripts/check-swift.sh",
+    "test:harness": "node --test tests/harness/*.test.mjs",
+    "check": "pnpm structure:check && pnpm test:harness",
+    "prepare": "node scripts/install-hooks.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

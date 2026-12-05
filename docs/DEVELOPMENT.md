@@ -175,7 +175,7 @@ iPhone 15 Pro · iOS 26.6. Development(Debug) 자가 계측 2회 — 1차(09-04,
 Debug와 Release 계측 빌드의 수치를 같은 패널로 읽어 최적화 효과와 제출 빌드 기준 성능을 분리해 본다.
 
 **Release 계측 빌드.** 최적화된 코드의 내부 수치가 필요하면 pbxproj를 바꾸지 않고 명령줄에서만
-조건을 추가해 Release + `SCAN_DIAGNOSTICS` 빌드를 기기에 설치한다 (`scripts/check-structure.sh`가
+조건을 추가해 Release + `SCAN_DIAGNOSTICS` 빌드를 기기에 설치한다 (`scripts/check-swift.sh`가
 Release 구성 정의를 막으므로 이 경로가 유일하다). 제출 빌드와 같은 `-O` 코드에 패널만 얹힌 상태다.
 
 ```bash
@@ -202,13 +202,20 @@ xcodebuild test -project BenchMarkVideo.xcodeproj -scheme BenchMarkVideo-Develop
 xcodebuild -project BenchMarkVideo.xcodeproj -scheme BenchMarkVideo-Development \
   -destination 'generic/platform=iOS' build CODE_SIGNING_ALLOWED=NO
 
-# 3. 구조·문서 계약 검사 (MVVM 배치, 계층 import 규칙, 테스트 배치, symlink, 문서 경로)
-scripts/check-structure.sh
+# 3. 구조·문서 계약 검사와 검사 자체의 회귀 테스트 (처음 한 번 pnpm install)
+pnpm check
 ```
 
 시뮬레이터는 이름 대신 UDID(`id=`)로 지정한다. `name=iPhone 17 Pro`처럼 OS 없이 이름만 주면 xcodebuild가 가장 최신 OS 런타임에서 찾는데, 그 런타임에 같은 이름의 기기가 없으면 `Unable to find a device matching the provided destination specifier`로 실패한다(`OS=latest`도 같다). 특정 기기를 쓰려면 `xcrun simctl list devices available`에서 괄호 안 UDID를 골라 `-destination "id=<UDID>"`로 넘긴다.
 
-**git hooks (클론 후 한 번).** `git config core.hooksPath .githooks`를 실행하면 pre-commit이 `scripts/check-structure.sh`를, commit-msg가 커밋 규칙(제목 `<type>: <요약> [<주체>]`, 본문 필수, AI 트레일러 금지 — `.codex/skills/git-commit/SKILL.md`)을 검사한다. `Merge`·`Revert`·`fixup!`·`squash!` 제목은 git이 만드는 메시지라 검사하지 않는다. hook은 `--no-verify`로 우회할 수 있으므로 단위 테스트와 컴파일은 위 명령으로 따로 돌린다.
+| 명령 | 검증 범위 |
+| --- | --- |
+| `pnpm structure:check` | symlink·frontmatter(`DESIGN.md` 포함)·문서 링크·문서 인라인 경로·금지 파일 추적(`scripts/check-structure.mjs`), MVVM 배치·계층 import·역참조·`nonisolated`·처리 단계 enum·View 큐 접근·테스트 배치·필수 Model 테스트·`SCAN_DIAGNOSTICS` 경계(`scripts/check-swift.sh`) |
+| `pnpm test:harness` | 구조 검사 자체의 위반 탐지 회귀 (`tests/harness/`) |
+
+Node·pnpm 버전은 `mise.toml`·`.node-version`이 고정하며 검사 도구로만 쓰고 앱 빌드에는 관여하지 않는다.
+
+**git hooks (클론 후 한 번).** `pnpm install`의 `prepare`가 `core.hooksPath`를 `.githooks`로 설정한다. pre-commit이 `pnpm structure:check`와 `pnpm test:harness`를, commit-msg가 `scripts/check-commit.mjs`로 커밋 규칙(본문 필수, 제목 `<type>: <요약> [<주체>]`, AI 트레일러 금지 — `.codex/skills/git-commit/SKILL.md`)을 검사한다. `Merge`·`Revert`·`fixup!`·`squash!` 제목은 git이 만드는 메시지라 검사하지 않는다. hook은 `--no-verify`로 우회할 수 있으므로 단위 테스트와 컴파일은 위 명령으로 따로 돌린다.
 
 ## 실기기 수동 검증 매트릭스
 

@@ -13,7 +13,7 @@ description: 코드를 변경하는 모든 작업에서 적용하는 검증 규�
 | --- | --- | --- | --- |
 | 단위 테스트 | 좌표 변환, 격자 분기, crop 계산 같은 Model 순수 로직의 회귀 | `xcodebuild test … -destination 'platform=iOS Simulator,…'` | Model 변경 |
 | 컴파일 | 타입·격리·import 오류 | `xcodebuild … build CODE_SIGNING_ALLOWED=NO` | 모든 코드 변경 |
-| 구조 검사 | MVVM 배치, 계층 import 규칙, `nonisolated` 누락, 테스트 배치, 문서 symlink·경로·frontmatter | `scripts/check-structure.sh` | 모든 변경 |
+| 구조 검사 | MVVM 배치, 계층 import 규칙, `nonisolated` 누락, 테스트 배치, 문서 symlink·경로·frontmatter | `pnpm check` | 모든 변경 |
 | 실기기 수동 | 실제 스케일·필터 파라미터, 권한·세션 lifecycle, 성능 | `docs/DEVELOPMENT.md` 수동 매트릭스, `DESIGN.md` 10절 | 런타임 동작·파라미터 변경 |
 
 ## 테스트 위치와 범위
@@ -40,7 +40,7 @@ description: 코드를 변경하는 모든 작업에서 적용하는 검증 규�
 | 세션 lifecycle, 트래킹 경고, 권한 | 실기기 수동 | — |
 | 레이아웃·버튼 배선, 상수, 단순 위임 | 제외 | — |
 
-`scripts/check-structure.sh`는 네 Model 타입(`DepthFrameProcessor`·`OccupancyGrid`·`MinimapRenderer`·`ScanPipeline`)의 테스트 파일이 존재하는지, 테스트가 View를 참조하지 않는지(ViewModel은 `ScanViewModelTests.swift`에서만) 검사한다.
+`scripts/check-swift.sh`는 네 Model 타입(`DepthFrameProcessor`·`OccupancyGrid`·`MinimapRenderer`·`ScanPipeline`)의 테스트 파일이 존재하는지, 테스트가 View를 참조하지 않는지(ViewModel은 `ScanViewModelTests.swift`에서만) 검사한다.
 
 ## 새 기능·수정 시
 
@@ -51,6 +51,6 @@ description: 코드를 변경하는 모든 작업에서 적용하는 검증 규�
 
 ## 완료 조건
 
-- `xcodebuild test`, 컴파일, `scripts/check-structure.sh` 통과.
+- `xcodebuild test`, 컴파일, `pnpm check` 통과.
 - 런타임 동작이 바뀌었으면 `기기 × 시나리오 × 결과` 표를 커밋 본문 또는 완료 보고에 남긴다. 실기기가 없으면 "미검증"으로 적는다.
 - 완료 보고에 추가·수정한 테스트 파일과 케이스 수를 포함한다.

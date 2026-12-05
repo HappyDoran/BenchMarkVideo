@@ -7,7 +7,7 @@
 - **도구**: Claude Code (CLI), Codex
 - **워크플로우**: 요구사항 정의 전체를 컨텍스트로 제공 → 브리핑/아키텍처 합의 → 프로젝트 `CLAUDE.md`에 좌표계·동시성 규약을 먼저 고정 → 모듈 단위로 구현 위임 → 매 단계 `xcodebuild` 컴파일 검증 → 실기기 테스트 결과를 피드백으로 재투입.
 - **에이전트 컨텍스트 세팅** (`CLAUDE.md`): LLM이 자신 있게 틀리는 영역(좌표 변환, column-major, intrinsics 방향)을 규약으로 박아 두고, 동시성 규칙(scan.processing 큐 전용 접근)과 커밋 표기 규칙(`[llm]`/`[human]`/`[llm+human]`)을 명시. 의도: 세션이 바뀌어도 같은 규약으로 작업 이어가기 + 리포트 작성 근거를 커밋 로그에 남기기.
-- **문서 체계 확장** (세션 2): `CLAUDE.md` 한 파일을 `AGENTS.md` 라우터(CLAUDE.md는 symlink) + 소유 문서(`TECH_RULES.md`, `DESIGN.md`, `README.md`) + skill + `scripts/check-structure.sh`로 분리. Claude·Codex가 같은 본문을 읽는다. 구조는 `docs/AI_AGENT_HARNESS.md`.
+- **문서 체계 확장** (세션 2): `CLAUDE.md` 한 파일을 `AGENTS.md` 라우터(CLAUDE.md는 symlink) + 소유 문서(`TECH_RULES.md`, `DESIGN.md`, `README.md`) + skill + 구조 검사 스크립트(당시 check-structure.sh, 지금은 `pnpm check`가 실행하는 `scripts/check-structure.mjs`·`scripts/check-swift.sh`)로 분리. Claude·Codex가 같은 본문을 읽는다. 구조는 `docs/AI_AGENT_HARNESS.md`.
 
 ## 2. 역할 구분
 
@@ -23,7 +23,7 @@
 | `BenchMarkVideoTests/*` (41건), XCTest 타깃·공유 scheme | LLM 생성 | 테스트 도입 시점은 사람 결정 (사례 5). 케이스 선정은 좌표 규약 문서 기준 |
 | `docs/spec/requirements.md`, `README.md` 체크리스트·`DESIGN.md` 요구사항 대응 절 | LLM 생성 | 세션 2에서 요구사항 정의 전문을 그대로 제공 → 요구사항 번호·문서 구성 조건을 소유 문서로 고정하고 R1~R4 상태를 매핑. 참고 영상은 프레임을 추출해 LLM이 직접 비교 |
 | 아키텍처 결정 (RealityKit mesh 시각화로 Metal 렌더러 대체, north-up 고정, 고정 격자 채택, MVVM 계층 폴더링) | 사람 (LLM 브리핑 기반 합의) | 근거는 `DESIGN.md` |
-| 문서 체계 (`AGENTS.md`, `TECH_RULES.md`, `README.md`, `DESIGN.md`, skill 3종, `scripts/check-structure.sh`) | 사람 설계 + LLM 본문 | 사람이 이 프로젝트용으로 구축한 Agent 작업 지원 체계 — 도구 중립 라우터(`AGENTS.md`, `CLAUDE.md`는 symlink), 사실 하나당 소유 문서 하나 원칙, 작업 유형별 skill, grep 기반 구조·문서 계약 검사. 구조와 소유권 규칙은 사람이 지정, 본문 작성은 LLM |
+| 문서 체계 (`AGENTS.md`, `TECH_RULES.md`, `README.md`, `DESIGN.md`, skill 3종, 당시 check-structure.sh) | 사람 설계 + LLM 본문 | 사람이 이 프로젝트용으로 구축한 Agent 작업 지원 체계 — 도구 중립 라우터(`AGENTS.md`, `CLAUDE.md`는 symlink), 사실 하나당 소유 문서 하나 원칙, 작업 유형별 skill, grep 기반 구조·문서 계약 검사. 구조와 소유권 규칙은 사람이 지정, 본문 작성은 LLM |
 | mesh 표시 문법("mesh 보임 = 기록 중")과 "주변 인식 중…" 배지 (`ScanEvent.meshReady`, `ContentView` 배지) | 사람 방법론 + LLM 구현 | 사람이 "스캔-메시 로딩 간극에 로딩 표시" 방법론 제시, LLM이 고정 타이머 대신 첫 `ARMeshAnchor` 신호 기반으로 다듬음 (사례 12) |
 | 실기기 검증 (46항목, 화면 녹화 22편) | 사람 촬영·관찰 + LLM 판독 | 사람: 시나리오 수행·촬영·이상 관찰 제보("미니맵이 갈피를 못 잡아"). LLM: 촬영 시나리오 설계, ffmpeg 프레임 추출 판독, 판정·문서 기입 (사례 13·14) |
 | 성능 자가 계측 (`FPSMonitor`, perf 로그)과 `perf-baseline` 비교 브랜치 | LLM 생성 | Instruments 실패 후 대체 설계 (사례 15). 측정 실행·콘솔 로그 제공은 사람 |
@@ -52,12 +52,12 @@
 - **무엇**: LLM 초안은 `Scan/`, `Minimap/`, `UI/` 기능 단위로 파일을 배치. 사람이 MVVM(`App/Model/ViewModel/View`) 계층 기준으로 재배치를 지시.
 - **왜**: 이 앱의 핵심 제약은 큐 격리(MainActor vs `scan.processing`)인데, 기능 폴더링은 어느 파일이 어느 스레드에서 도는지 드러내지 않았다. 계층 폴더링은 격리 경계를 폴더로 보이게 하고 배치 규칙을 스크립트로 검사할 수 있게 한다. 대안 비교는 `DESIGN.md` 1.1절.
 - **재배치 중 발견한 LLM 코드 위반**: `ARPreviewView`(View)가 `ARSessionManager`(Model)의 `attach(to:)`를 직접 호출하고 있었다. View → ViewModel → Model 단방향을 깨는 구조라 `ScanViewModel.attach(session:)` 중계 메서드를 두고 View는 `ARSession` 콜백만 받도록 수정. `ScanViewModel`의 불필요한 `import SwiftUI`도 제거.
-- **재발 방지**: `scripts/check-structure.sh`가 View의 Model 객체 참조, Model의 UI 프레임워크 import, `nonisolated` 누락을 grep으로 검사. 같은 스크립트가 이 리포트의 옛 경로(`Scan/…`, `Minimap/…`)도 잡아냈다.
+- **재발 방지**: 구조 검사(당시 check-structure.sh, 현 `scripts/check-swift.sh`)가 View의 Model 객체 참조, Model의 UI 프레임워크 import, `nonisolated` 누락을 grep으로 검사. 같은 스크립트가 이 리포트의 옛 경로(`Scan/…`, `Minimap/…`)도 잡아냈다.
 
 ### 사례 5 — 단위 테스트를 "도입 조건부"로 미룬 정책 기각 (정책 수정, 사람 결정)
 - **무엇**: LLM이 `test-policy`를 쓰면서 XCTest 타깃을 "파라미터 두 번째 수정 또는 좌표 버그 발견 시" 도입하는 조건부로 미뤘다. 요청받지 않은 범위를 늘리지 않으려는 판단이었다.
 - **왜 틀렸나**: 요구사항에 테스트가 포함되는 상황에서 "도입 조건"은 곧 요구사항 미충족이다. 사람이 문서 완성도를 묻는 질문에 LLM 스스로 이 점을 지적했고, 사람이 적용을 결정.
-- **수정**: `BenchMarkVideoTests` 타깃과 공유 scheme을 `project.pbxproj`에 추가하고 Model 계층 테스트 14건 작성(좌표 규약·버퍼 필터·격자 분기·crop). 첫 실행에서 전부 통과. `test-policy`를 "Model 순수 로직은 테스트 필수"로 개정하고 `scripts/check-structure.sh`가 세 Model 타입의 테스트 파일 존재를 검사.
+- **수정**: `BenchMarkVideoTests` 타깃과 공유 scheme을 `project.pbxproj`에 추가하고 Model 계층 테스트 14건 작성(좌표 규약·버퍼 필터·격자 분기·crop). 첫 실행에서 전부 통과. `test-policy`를 "Model 순수 로직은 테스트 필수"로 개정하고 구조 검사(당시 check-structure.sh, 현 `scripts/check-swift.sh`)가 세 Model 타입의 테스트 파일 존재를 검사.
 
 ### 사례 6 — 규약 문서의 heading 수식이 코드와 π만큼 어긋남 (교차 리뷰로 발견)
 - **무엇**: LLM이 규약 문서(TECH_RULES.md 좌표계 절)에 heading 수식을 `atan2(-m2.x, -m2.z)`로 적었으나 코드는 `atan2(-m2.x, +m2.z)` — 항등 변환에서 문서는 π, 코드는 0. "LLM은 좌표 변환에서 자신 있게 틀린다"가 규약 문서 자체에서 재현된 사례.
@@ -157,7 +157,7 @@
   Debug 구성에만 정의했다. Production Release에는 조건이 없어 패널·계측이 컴파일되지 않는다.
 - 판단: 최적화·LLDB·Metal Validation은 빌드·실행 환경이므로 UI 토글로 옮기지 않았다. 패널에는
   두 scheme의 실행 조건을 표시해 녹화 수치가 어느 환경에서 나온 것인지 판독할 수 있게 했다.
-- 재발 방지: `scripts/check-structure.sh`가 `SCAN_DIAGNOSTICS`의 Debug 단일 정의와 Release 미정의를 검사한다.
+- 재발 방지: 구조 검사(당시 check-structure.sh, 현 `scripts/check-swift.sh`)가 `SCAN_DIAGNOSTICS`의 Debug 단일 정의와 Release 미정의를 검사한다.
 
 ### 사례 23 — 제출 문구 재검토에서 `<10ms` 오기준 발견 (사람 질문 → Codex 검색·수정, 2026-09-06)
 
@@ -168,7 +168,7 @@
 
 ### 사례 24 — Release 계측 빌드와 3차 판독: 하드코딩된 패널 머리글, 전체화면 자동 일시정지 발견 (LLM 발견·수정, 사람 판정, 2026-09-06)
 
-- **무엇**: 사례 22에서 `SCAN_DIAGNOSTICS`를 `DEBUG`와 분리한 명분은 "Release 계측 재사용"이었는데 실행한 적이 없었다. 브랜치 점검에서 이 공백을 짚고, pbxproj를 건드리지 않는 명령줄 `SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SCAN_DIAGNOSTICS'`로 Release 계측 빌드를 만들어 설치했다 (`scripts/check-structure.sh`가 Release 구성 정의를 막으므로 이 경로가 유일).
+- **무엇**: 사례 22에서 `SCAN_DIAGNOSTICS`를 `DEBUG`와 분리한 명분은 "Release 계측 재사용"이었는데 실행한 적이 없었다. 브랜치 점검에서 이 공백을 짚고, pbxproj를 건드리지 않는 명령줄 `SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SCAN_DIAGNOSTICS'`로 Release 계측 빌드를 만들어 설치했다 (구조 검사가 Release 구성 정의를 막으므로 이 경로가 유일).
 - **틀렸던 것 1**: 첫 빌드가 `Unable to find a device matching the provided destination specifier`로 즉시 실패했는데, `devicectl`의 CoreDevice 식별자를 xcodebuild `-destination id=`에 그대로 넣은 탓이었다 (xcodebuild는 `-showdestinations`의 UDID). 출력 필터가 이 줄을 가려 성공 문자열만 기다리다 사람이 "오래 걸리는 이유"를 물어 드러났다. README 명령 예시에 두 식별자가 다르다는 주석을 넣었다.
 - **틀렸던 것 2**: 패널 머리글 `Development · Debug(-Onone) · 진단 ON`이 상수 문자열이라 Release 계측 빌드 녹화도 Debug로 읽힐 뻔했다. `#if DEBUG` 분기로 `Release(-O) · 진단 ON`을 표시하게 고쳐 영상 자체가 빌드 구성을 증명하도록 했다.
 - **판독에서 발견**: 두 영상 모두 gate 열이 걷는 중 `일시정지`로 바뀌는 구간이 있었다 (Release 136초 7초, Debug 123초 2초). 전체 프레임을 보니 미니맵 탭 → 전체화면 자동 일시정지였다. LLM은 패널의 `연속 누적 최장`(128초·114초)이 3분에 못 미친다고 1차 보고했다.

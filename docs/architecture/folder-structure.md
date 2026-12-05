@@ -6,7 +6,7 @@ last_verified: 2026-12-06
 
 # 현재 폴더 구성 스냅샷
 
-파일을 추가·이동·삭제하면 이 문서를 같은 커밋에서 갱신한다. 배치 규칙 자체는 `.codex/skills/mvvm-architecture/SKILL.md`가 소유하고, 규칙 위반은 `scripts/check-structure.sh`가 잡는다. 이 문서는 "지금 무엇이 어디 있는가"만 적는다.
+파일을 추가·이동·삭제하면 이 문서를 같은 커밋에서 갱신한다. 배치 규칙 자체는 `.codex/skills/mvvm-architecture/SKILL.md`가 소유하고, 규칙 위반은 `scripts/check-swift.sh`가 잡는다. 이 문서는 "지금 무엇이 어디 있는가"만 적는다.
 
 ```
 .
@@ -32,8 +32,15 @@ last_verified: 2026-12-06
 ├── .claude/skills/<name>/SKILL.md -> ../../../.codex/skills/<name>/SKILL.md
 ├── .codex/agents/bmv-<역할>.md       # canonical 역할 정의 (planner·designer·frontend·backend·prompt-engineer)
 ├── .claude/agents/bmv-<역할>.md -> ../../.codex/agents/bmv-<역할>.md
-├── scripts/check-structure.sh        # 구조·문서 계약 검사
-├── .githooks/                        # pre-commit(구조 검사)·commit-msg(커밋 규칙). 설치 git config core.hooksPath .githooks
+├── package.json                      # 구조 검사·harness 테스트 script만 (앱 빌드와 무관). mise.toml·.node-version이 Node·pnpm 버전 고정
+├── structure.config.mjs              # 구조 검사의 프로젝트별 정답 (금지 추적 파일, frontmatter 대상, 인라인 경로 기준)
+├── scripts/
+│   ├── check-structure.mjs           # symlink·frontmatter·문서 링크·인라인 경로·금지 파일 추적 검사
+│   ├── check-swift.sh                # MVVM 배치·계층 import·역참조·nonisolated·테스트 배치·SCAN_DIAGNOSTICS 경계
+│   ├── check-commit.mjs              # commit-msg 검사 (본문, 제목 작성 주체 태그, AI 트레일러 금지)
+│   └── install-hooks.mjs             # pnpm install 때 core.hooksPath를 .githooks로 설정
+├── tests/harness/                    # 구조 검사 자체의 위반 탐지 회귀 테스트
+├── .githooks/                        # pre-commit(pnpm structure:check·test:harness)·commit-msg(scripts/check-commit.mjs)
 ├── .github/PULL_REQUEST_TEMPLATE.md  # PR 본문 틀 (검증·인계·검토 체크)
 ├── BenchMarkVideo.xcodeproj/      # PBXFileSystemSynchronizedRootGroup — 디스크 = 타깃
 │   └── xcshareddata/xcschemes/           # 공유 scheme 2개
