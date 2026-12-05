@@ -1,0 +1,1 @@
+../../.codex/agents/bmv-designer.md

@@ -54,6 +54,8 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 | 파이프라인 파라미터(격자·스로틀·높이 밴드·샘플링) 튜닝 | `DESIGN.md`, `TECH_RULES.md` 좌표계 절 |
 | 실기기 검증 결과·요구사항 상태 반영 | `docs/spec/requirements.md`, `docs/spec/gap-analysis.md`, `docs/DEVELOPMENT.md` 체크리스트·수동 검증 절, `LLM_REPORT.md`, `DESIGN.md` |
 | 문서·Agent 체계 변경 | `docs/AI_AGENT_HARNESS.md`, 이 문서의 문서 추가 규칙 |
+| 역할을 지정받은 작업 | `.codex/agents/bmv-<역할>.md`, `docs/AI_AGENT_HARNESS.md` 역할 표 |
+| 여러 역할로 나누는 작업 | `.codex/skills/parallel/SKILL.md` |
 
 ## 절대 금지 (이 문서가 소유)
 
@@ -80,3 +82,7 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 4. 사실이 바뀌면 문서 맵의 소유 문서를 같은 커밋에서 갱신하고 `last_verified`를 갱신 날짜로 맞춘다.
 5. 커밋은 의미 단위. 제목 끝에 작성 주체 `[llm]`/`[human]`/`[llm+human]`을 표기하고 본문에 사유와 검증을 남긴다 (`.codex/skills/git-commit/SKILL.md`).
 6. 완료 보고에는 실행한 검증과 실행하지 못한 검증을 구분해 적는다.
+
+<!-- board:start -->
+역할 사이의 요청·답·작업 기록·사용자 결정은 제품 저장소 밖 공유칸 D-Hall(`~/Develop/D-Hall`, `--project benchmarkvideo`)에 `node ~/Develop/D-Hall/scripts/hall.mjs`로 남긴다. 규칙·명령은 D-Hall의 AGENTS.md가 소유한다. 역할 작업은 시작할 때 `inbox --role <역할>`, 끝날 때 `record`를 실행한다. 역할 사이에 남은 요청은 D-Hall이 소유하므로 NEXT_SESSION.md에 다시 적지 않는다.
+<!-- board:end -->

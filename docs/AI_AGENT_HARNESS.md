@@ -72,6 +72,25 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 | `mvvm-architecture` | 파일 추가·이동, 새 화면, 새 파이프라인 단계 | 계층, 허용 import·참조, 이름, 확장 조건 |
 | `test-policy` | 모든 코드 변경 | 단위 테스트 필수 대상, 컴파일·구조 검사·실기기 매트릭스 선택 |
 | `git-commit` | 커밋 | 제목 태그, 본문 항목, 트레일러 금지 |
+| `parallel` | 여러 역할로 나누는 작업, 병렬 실행·병합 | 역할별 분해, 실행 방식, worktree 격리, 병합 순서 |
+
+## 역할과 소유 범위
+
+혼자 진행하며 작업을 역할 관점으로 나눈다. 역할의 공통 행동은 `.codex/agents/bmv-<역할>.md`가 소유하고, 이 표는 각 역할이 쓸 수 있는 경로를 소유한다. 표 밖 경로가 필요하면 소유 역할에 요청한다. 실행 방식과 병합은 `parallel` skill을 따른다.
+
+| 역할 | agent | 쓰기 범위 | 주 입력 |
+|---|---|---|---|
+| 기획(사업 포함) | `bmv-planner` | `docs/spec/requirements.md`, `docs/spec/gap-analysis.md` | 사람 결정, 시장·경쟁 조사 |
+| 디자인 | `bmv-designer` | `BenchMarkVideo/Assets.xcassets`, `BenchMarkVideo/View/`의 색·간격·레이아웃 | 요구사항의 화면·흐름 |
+| 프론트엔드 | `bmv-frontend` | `BenchMarkVideo/App/`, `BenchMarkVideo/View/`, `BenchMarkVideo/ViewModel/` | 완료 조건, Model 공개 API |
+| 백엔드 | `bmv-backend` | `BenchMarkVideo/Model/`, `BenchMarkVideoTests/`, `DESIGN.md` 파이프라인 파라미터 | 요구사항, `TECH_RULES.md` |
+| AI 프롬프트 | `bmv-prompt-engineer` | 없음(앱에 모델 호출이 생기면 경로를 먼저 등록) | AI 처리 요구 |
+
+디자인과 프론트는 같은 View 파일을 쓰므로 순서대로 진행한다. README.md·docs/DEVELOPMENT.md·TECH_RULES.md·AGENTS.md·검사 스크립트 같은 공통 파일은 변경한 역할이 자기 사실만 고치고, 겹치는 변경은 병합 담당이 정리한다.
+
+<!-- board:start -->
+역할 사이의 요청·답은 제품 저장소가 아니라 공유칸 D-Hall(`~/Develop/D-Hall/projects/benchmarkvideo/`)에 둔다. 역할마다 worktree·브랜치가 갈라져 있어도 병합 전에 서로 요청을 볼 수 있게 하기 위해서다. D-Hall 이름은 역할 5종, 병합 담당 `lead`, 공통 저장소 세션 `design-hub`·`template-hub`, 사람 `user`이고 `user`는 사람이 내리는 결정에만 쓴다. 사용법은 각 역할 정의의 「공유칸」 절과 parallel이 소유한다.
+<!-- board:end -->
 
 ## 작업 흐름
 

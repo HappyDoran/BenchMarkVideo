@@ -26,8 +26,11 @@ last_verified: 2026-11-22
 ├── .codex/skills/                    # canonical skill (Codex 진입)
 │   ├── mvvm-architecture/SKILL.md
 │   ├── test-policy/SKILL.md
-│   └── git-commit/SKILL.md
+│   ├── git-commit/SKILL.md
+│   └── parallel/SKILL.md             # 역할 분해·병렬 실행·병합 (D-Hall 회차 포함)
 ├── .claude/skills/<name>/SKILL.md -> ../../../.codex/skills/<name>/SKILL.md
+├── .codex/agents/bmv-<역할>.md       # canonical 역할 정의 (planner·designer·frontend·backend·prompt-engineer)
+├── .claude/agents/bmv-<역할>.md -> ../../.codex/agents/bmv-<역할>.md
 ├── scripts/check-structure.sh        # 구조·문서 계약 검사
 ├── BenchMarkVideo.xcodeproj/      # PBXFileSystemSynchronizedRootGroup — 디스크 = 타깃
 │   └── xcshareddata/xcschemes/           # 공유 scheme 2개

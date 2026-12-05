@@ -1,0 +1,1 @@
+../../.codex/agents/bmv-frontend.md
