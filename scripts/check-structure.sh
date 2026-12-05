@@ -47,6 +47,15 @@ diag_count=$(grep -c 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG SCAN_DIAGNOST
 release_diag_count=$(sed -n '/\/\* Release \*\//,/name = Release;/p' "$PBX" | grep -c 'SCAN_DIAGNOSTICS' || true)
 [ "$release_diag_count" -eq 0 ] || err "Release 구성에 SCAN_DIAGNOSTICS 정의 금지"
 
+# 폴더에 최상위로 선언된 타입 이름을 a|b|c 형태로 모은다. 손으로 적은 목록은 새 타입이 생기면 낡는다.
+types() { # 폴더 선언종류
+  cat "$SRC/$1"/*.swift 2>/dev/null | sed -nE "s/^([@A-Za-z()]+ )*($2) ([A-Z][A-Za-z0-9_]*).*/\\3/p" | sort -u | paste -sd'|' -
+}
+VIEW_TYPES=$(types View 'class|struct|enum|actor|protocol')
+VIEWMODEL_TYPES=$(types ViewModel 'class|struct|enum|actor|protocol')
+# Model 객체 = class·actor 전부 + View가 직접 부르면 안 되는 처리 단계 enum
+MODEL_OBJECTS="$(types Model 'class|actor')|DepthFrameProcessor|MinimapRenderer|GridExporter"
+
 # 4. Swift 배치: App / Model / ViewModel / View 아래만
 find "$SRC" -name '*.swift' | grep -vE "^$SRC/(App|Model|ViewModel|View)/[^/]+\.swift$" \
   | while read -r f; do err "MVVM 폴더 밖 또는 하위 폴더: $f"; done
@@ -57,7 +66,7 @@ TESTS=BenchMarkVideoTests
 find "$TESTS" -name '*.swift' 2>/dev/null | grep -vE "^$TESTS/[A-Za-z0-9_]+Tests\.swift$" \
   | while read -r f; do err "테스트 파일 이름·위치 규칙 위반 (<Type>Tests.swift): $f"; done
 # View는 테스트 금지. ScanViewModel은 handle 분기 4개로 test-policy 전환 조건 충족 — 자기 테스트 파일에서만 허용.
-grep -lE '\b(ContentView|MinimapView|ARPreviewView|ExpandedMapView|ScanDebugView)\b' "$TESTS"/*.swift 2>/dev/null \
+grep -lE "\\b($VIEW_TYPES)\\b" "$TESTS"/*.swift 2>/dev/null \
   | while read -r f; do err "테스트가 View 참조 (View 제외): $f"; done
 grep -lE '\bScanViewModel\b' "$TESTS"/*.swift 2>/dev/null | grep -v "ScanViewModelTests.swift" \
   | while read -r f; do err "ScanViewModel 참조는 ScanViewModelTests.swift에서만: $f"; done
@@ -69,10 +78,8 @@ done
 check_absent() { # dir pattern message
   grep -lE "$2" "$SRC/$1"/*.swift 2>/dev/null | while read -r f; do err "$3: $f"; done
 }
-VIEW_TYPES='ContentView|MinimapView|ARPreviewView|ExpandedMapView|ScanDebugView'
-MODEL_OBJECTS='ARSessionManager|ScanPipeline|OccupancyGrid|MinimapRenderer|DepthFrameProcessor|VoxelColorStore|GridExporter'
 check_absent Model     '^import (SwiftUI|UIKit|Observation)$'   "Model에서 UI 프레임워크 import"
-check_absent Model     "\b(ScanViewModel|$VIEW_TYPES)\b"         "Model이 상위 계층 참조"
+check_absent Model     "\b($VIEWMODEL_TYPES|$VIEW_TYPES)\b"      "Model이 상위 계층 참조"
 check_absent ViewModel '^import (SwiftUI|UIKit|RealityKit)$'    "ViewModel에서 UI 프레임워크 import"
 check_absent ViewModel "\b($VIEW_TYPES)\b"                       "ViewModel이 View 참조"
 check_absent View      "\b($MODEL_OBJECTS)\b"                    "View가 Model 객체 직접 참조"

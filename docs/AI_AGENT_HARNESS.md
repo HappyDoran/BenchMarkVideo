@@ -1,7 +1,7 @@
 ---
 title: AI Agent 작업 지원 체계
 kind: design
-last_verified: 2026-11-22
+last_verified: 2026-12-05
 ---
 
 # AI Agent 작업 지원 체계
@@ -109,7 +109,7 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 | 배치 | 모든 앱 `.swift`가 `App/ Model/ ViewModel/ View/` 아래. 테스트는 `BenchMarkVideoTests/<Type>Tests.swift`, Model 네 타입(`ScanPipeline` 포함)의 테스트 파일 존재, View·ViewModel 미참조 |
 | 계층 규칙 | `Model/`: `SwiftUI`·`UIKit`·`Observation` import 금지, ViewModel·View 타입 참조 금지, 최상위 타입 `nonisolated` 명시. `ViewModel/`: `SwiftUI`·`UIKit`·`RealityKit` import 금지, View 타입 참조 금지. `View/`: Model 객체 타입 참조 금지, `DispatchQueue` 사용 금지 |
 
-검사는 grep 기반이다. 간접 참조, 의미적 위반, 큐 밖에서의 상태 접근은 잡지 못한다 — 그것은 `TECH_RULES.md` 금지 표와 리뷰가 담당한다.
+View·ViewModel 타입과 Model 객체(class·actor) 목록은 각 폴더의 최상위 선언에서 자동으로 모은다(처리 단계 enum `DepthFrameProcessor`·`MinimapRenderer`·`GridExporter`는 Model 객체 목록에 고정으로 더함). 검사는 grep 기반이다. 간접 참조, 의미적 위반, 큐 밖에서의 상태 접근은 잡지 못한다 — 그것은 `TECH_RULES.md` 금지 표와 리뷰가 담당한다.
 
 ## 현재 한계
 
