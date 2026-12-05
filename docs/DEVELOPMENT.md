@@ -45,6 +45,8 @@ open BenchMarkVideo.xcodeproj
 
 시뮬레이터에서는 `sceneDepth`가 nil이라 "지원되지 않는 기기" 화면이 뜬다. 단위 테스트만 시뮬레이터에서 돈다.
 
+구조 검사 도구와 git hooks는 저장소 루트에서 `pnpm install`로 한 번 설치한다(Node·pnpm 버전은 `mise.toml`·`.node-version`). 앱 빌드에는 필요 없다.
+
 ## 구현 체크리스트
 
 요구사항 번호는 `docs/spec/requirements.md` 기준. 상태: ✅ 구현·검증 / 🔶 구현, 실기기 미검증 / ❌ 미구현.

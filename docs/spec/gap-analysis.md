@@ -1,7 +1,7 @@
 ---
 title: 요구사항 대비 갭 분석과 보완 백로그
-kind: snapshot
-last_verified: 2026-11-22
+kind: spec
+last_verified: 2026-12-06
 ---
 
 # 요구사항 대비 갭 분석과 보완 백로그

@@ -10,7 +10,7 @@ last_verified: 2026-12-06
 
 ## 지금 쓰는 방식
 
-- 혼자 진행, 원격 PR 리뷰 없이 `main`에 직접 커밋한다. 커밋 전 검사는 `.githooks/`(설치 `git config core.hooksPath .githooks`)가 돌린다.
+- 혼자 진행, 원격 PR 리뷰 없이 `main`에 직접 커밋한다. 커밋 전 검사는 `.githooks/`가 돌린다(클론 후 `pnpm install`이 hook 경로를 설정).
 - 단위 테스트는 시뮬레이터 UDID로 실행한다(`docs/DEVELOPMENT.md` 검증 절). 런타임 동작은 iPhone 15 Pro 실기기 없이는 미검증이다.
 
 ## 남은 일
