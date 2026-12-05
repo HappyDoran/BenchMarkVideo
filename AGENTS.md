@@ -1,7 +1,7 @@
 ---
 title: BenchMarkVideo 저장소 작업 규범
 kind: rule
-last_verified: 2026-11-22
+last_verified: 2026-12-06
 ---
 
 # BenchMarkVideo — 실시간 공간 스캔 & Top-Down Minimap
@@ -36,14 +36,15 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 | 커밋 제목·본문·작성 주체 표기 규칙 | `.codex/skills/git-commit/SKILL.md` | 표기·본문 규칙 변경 |
 | LLM 활용 기록 (도구, 역할 구분, 기각·수정 사례, 프롬프트) | `LLM_REPORT.md` | LLM 제안을 기각·수정한 즉시 |
 | AI Agent 작업 지원 체계 | `docs/AI_AGENT_HARNESS.md` | 진입점, 문서 소유권, skill, 검사 흐름 변경 |
+| 다음 세션에 이어서 할 순서 (상태는 `docs/spec/gap-analysis.md`·`docs/DEVELOPMENT.md`) | `NEXT_SESSION.md` | 세션 종료 시 다음 할 일 변경 |
 | 구조적 결정의 사유와 검증 결과 | Git 커밋 본문 | 구조 규칙 도입, 예외 승인, 동작 변경 |
 
 문서 추가 규칙 (이 문단이 소유):
 - 같은 사실의 소유자가 위 표에 있으면 새 문서 대신 그 문서를 갱신한다.
 - 새 소유 문서는 현재 코드·실기기 증거로 내용을 채울 수 있을 때만 만들고, 만들면 이 표에 한 줄 추가한다. TBD 자리 문서와 빈 디렉터리는 만들지 않는다.
-- 에이전트용 문서(루트 규범 문서, `docs/`)는 `title`, `kind`(`rule|design|guide|snapshot|history|spec`), `last_verified` frontmatter를 둔다. 사람이 읽는 산출 문서(`README.md`, `LLM_REPORT.md`)은 frontmatter를 두지 않는다.
+- 에이전트용 문서(루트 규범 문서, `docs/`)는 `title`, `kind`(`rule|design|guide|snapshot|history|spec|handoff`), `last_verified` frontmatter를 둔다. 사람이 읽는 산출 문서(`README.md`, `LLM_REPORT.md`)은 frontmatter를 두지 않는다.
 - skill은 `name`, `description` frontmatter로 `.codex/skills/<name>/SKILL.md`에 두고 `.claude/skills/<name>/SKILL.md`는 symlink만 둔다.
-- ADR·튜닝 로그·CI·PR 템플릿은 같은 결정의 번복, 파라미터 조정 반복, 원격 PR 리뷰 시작 같은 반복 비용이 생겼을 때 도입한다 (`docs/AI_AGENT_HARNESS.md` 확장 조건).
+- ADR·튜닝 로그·CI는 같은 결정의 번복, 파라미터 조정 반복, 원격 PR 리뷰 시작 같은 반복 비용이 생겼을 때 도입한다 (`docs/AI_AGENT_HARNESS.md` 확장 조건).
 
 ## 작업 유형별 필독
 
@@ -80,5 +81,6 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 2. 변경 범위의 소유 문서만 읽는다. 전부 읽지 않는다.
 3. 코드를 바꾸는 모든 작업은 `.codex/skills/test-policy/SKILL.md`를 적용한다 — Model 순수 로직은 `BenchMarkVideoTests/`에 테스트를 함께 두고, `xcodebuild test`와 `scripts/check-structure.sh`를 통과시키고, 런타임 동작이 바뀌면 실기기 수동 매트릭스를 남긴다.
 4. 사실이 바뀌면 문서 맵의 소유 문서를 같은 커밋에서 갱신하고 `last_verified`를 갱신 날짜로 맞춘다.
-5. 커밋은 의미 단위. 제목 끝에 작성 주체 `[llm]`/`[human]`/`[llm+human]`을 표기하고 본문에 사유와 검증을 남긴다 (`.codex/skills/git-commit/SKILL.md`).
+5. 커밋은 의미 단위. 제목 끝에 작성 주체 `[llm]`/`[human]`/`[llm+human]`을 표기하고 본문에 사유와 검증을 남긴다 (`.codex/skills/git-commit/SKILL.md`). `.githooks/`를 설치했으면 commit-msg hook이 이 형식을, pre-commit hook이 구조 검사를 강제한다.
 6. 완료 보고에는 실행한 검증과 실행하지 못한 검증을 구분해 적는다.
+7. 세션을 끝낼 때 `NEXT_SESSION.md`에 다음 순서만 남기고 끝낸 항목은 지운다(상태는 소유 문서에 기록).

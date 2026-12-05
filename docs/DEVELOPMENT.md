@@ -208,6 +208,7 @@ scripts/check-structure.sh
 
 시뮬레이터는 이름 대신 UDID(`id=`)로 지정한다. `name=iPhone 17 Pro`처럼 OS 없이 이름만 주면 xcodebuild가 가장 최신 OS 런타임에서 찾는데, 그 런타임에 같은 이름의 기기가 없으면 `Unable to find a device matching the provided destination specifier`로 실패한다(`OS=latest`도 같다). 특정 기기를 쓰려면 `xcrun simctl list devices available`에서 괄호 안 UDID를 골라 `-destination "id=<UDID>"`로 넘긴다.
 
+**git hooks (클론 후 한 번).** `git config core.hooksPath .githooks`를 실행하면 pre-commit이 `scripts/check-structure.sh`를, commit-msg가 커밋 규칙(제목 `<type>: <요약> [<주체>]`, 본문 필수, AI 트레일러 금지 — `.codex/skills/git-commit/SKILL.md`)을 검사한다. `Merge`·`Revert`·`fixup!`·`squash!` 제목은 git이 만드는 메시지라 검사하지 않는다. hook은 `--no-verify`로 우회할 수 있으므로 단위 테스트와 컴파일은 위 명령으로 따로 돌린다.
 
 ## 실기기 수동 검증 매트릭스
 

@@ -1,7 +1,7 @@
 ---
 title: 현재 폴더 구성 스냅샷
 kind: snapshot
-last_verified: 2026-11-22
+last_verified: 2026-12-06
 ---
 
 # 현재 폴더 구성 스냅샷
@@ -16,6 +16,7 @@ last_verified: 2026-11-22
 ├── README.md                         # 앱 소개 (기능·스크린샷·기술 스택·간단한 실행 방법)
 ├── DESIGN.md                         # 설계 판단 근거 (MVVM, 격자, 필터, 스로틀 …)
 ├── LLM_REPORT.md                     # LLM 활용 리포트
+├── NEXT_SESSION.md                   # 다음 세션 할 일 순서 (상태는 소유 문서)
 ├── docs/
 │   ├── AI_AGENT_HARNESS.md           # Agent 작업 지원 체계 설명
 │   ├── DEVELOPMENT.md                # 개발·검증 가이드 (체크리스트, 성능, 제약, 검증 명령, 실기기 매트릭스)
@@ -32,6 +33,8 @@ last_verified: 2026-11-22
 ├── .codex/agents/bmv-<역할>.md       # canonical 역할 정의 (planner·designer·frontend·backend·prompt-engineer)
 ├── .claude/agents/bmv-<역할>.md -> ../../.codex/agents/bmv-<역할>.md
 ├── scripts/check-structure.sh        # 구조·문서 계약 검사
+├── .githooks/                        # pre-commit(구조 검사)·commit-msg(커밋 규칙). 설치 git config core.hooksPath .githooks
+├── .github/PULL_REQUEST_TEMPLATE.md  # PR 본문 틀 (검증·인계·검토 체크)
 ├── BenchMarkVideo.xcodeproj/      # PBXFileSystemSynchronizedRootGroup — 디스크 = 타깃
 │   └── xcshareddata/xcschemes/           # 공유 scheme 2개
 │       ├── BenchMarkVideo-Development.xcscheme   # Debug + 테스트

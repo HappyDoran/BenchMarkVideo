@@ -9,7 +9,7 @@ trap 'rm -f "$ERRS"' EXIT
 err() { echo "✗ $1"; echo x >>"$ERRS"; }
 
 # 1. 필수 문서
-for f in AGENTS.md TECH_RULES.md README.md DESIGN.md LLM_REPORT.md \
+for f in AGENTS.md TECH_RULES.md README.md DESIGN.md LLM_REPORT.md NEXT_SESSION.md \
          docs/AI_AGENT_HARNESS.md docs/architecture/folder-structure.md docs/spec/requirements.md \
          docs/spec/gap-analysis.md; do
   [ -f "$f" ] || err "필수 문서 없음: $f"
@@ -21,7 +21,7 @@ while IFS= read -r f; do
   head -1 "$f" | grep -q '^---$' || { err "frontmatter 없음: $f"; continue; }
   fm=$(sed -n '2,/^---$/p' "$f")
   grep -q '^title: .' <<<"$fm" || err "frontmatter title 없음: $f"
-  grep -qE '^kind: (rule|design|guide|snapshot|history|spec)$' <<<"$fm" || err "frontmatter kind 잘못됨: $f"
+  grep -qE '^kind: (rule|design|guide|snapshot|history|spec|handoff)$' <<<"$fm" || err "frontmatter kind 잘못됨: $f"
   grep -qE '^last_verified: [0-9]{4}-[0-9]{2}-[0-9]{2}$' <<<"$fm" || err "frontmatter last_verified 잘못됨: $f"
 done < <(find . -maxdepth 1 -name '*.md' -type f; find docs -name '*.md' -type f)
 
