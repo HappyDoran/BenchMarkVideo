@@ -1,7 +1,7 @@
 ---
 title: 개발·검증 가이드
 kind: guide
-last_verified: 2026-11-22
+last_verified: 2026-12-06
 ---
 
 # 개발·검증 가이드
@@ -193,8 +193,10 @@ xcrun devicectl device install app --device <CoreDevice 식별자> \
 
 ```bash
 # 1. 단위 테스트 (Model 순수 로직·ViewModel 상태 전이, 시뮬레이터) — 41건
+#    설치된 첫 iPhone 시뮬레이터의 UDID를 골라 id로 지정한다.
+UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}')
 xcodebuild test -project BenchMarkVideo.xcodeproj -scheme BenchMarkVideo-Development \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO
+  -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO
 
 # 2. 실기기 타깃 컴파일 (서명 없이)
 xcodebuild -project BenchMarkVideo.xcodeproj -scheme BenchMarkVideo-Development \
@@ -204,7 +206,8 @@ xcodebuild -project BenchMarkVideo.xcodeproj -scheme BenchMarkVideo-Development 
 scripts/check-structure.sh
 ```
 
-시뮬레이터 이름은 `xcrun simctl list devices available`에서 있는 것으로 바꾼다.
+시뮬레이터는 이름 대신 UDID(`id=`)로 지정한다. `name=iPhone 17 Pro`처럼 OS 없이 이름만 주면 xcodebuild가 가장 최신 OS 런타임에서 찾는데, 그 런타임에 같은 이름의 기기가 없으면 `Unable to find a device matching the provided destination specifier`로 실패한다(`OS=latest`도 같다). 특정 기기를 쓰려면 `xcrun simctl list devices available`에서 괄호 안 UDID를 골라 `-destination "id=<UDID>"`로 넘긴다.
+
 
 ## 실기기 수동 검증 매트릭스
 
