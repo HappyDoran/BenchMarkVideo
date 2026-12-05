@@ -1,0 +1,1 @@
+../../../.codex/skills/bmv-spec-intake/SKILL.md

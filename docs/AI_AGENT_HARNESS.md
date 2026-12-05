@@ -70,14 +70,14 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 
 | Skill | 적용 대상 | 판단 내용 |
 | --- | --- | --- |
-| `mvvm-architecture` | 파일 추가·이동, 새 화면, 새 파이프라인 단계 | 계층, 허용 import·참조, 이름, 확장 조건 |
-| `test-policy` | 모든 코드 변경 | 단위 테스트 필수 대상, 컴파일·구조 검사·실기기 매트릭스 선택 |
-| `git-commit` | 커밋 | 제목 태그, 본문 항목, 트레일러 금지 |
-| `parallel` | 여러 역할로 나누는 작업, 병렬 실행·병합 | 역할별 분해, 실행 방식, worktree 격리, 병합 순서 |
+| `bmv-mvvm` | 파일 추가·이동, 새 화면, 새 파이프라인 단계 | 계층, 허용 import·참조, 이름, 확장 조건 |
+| `bmv-testing` | 모든 코드 변경 | 단위 테스트 필수 대상, 컴파일·구조 검사·실기기 매트릭스 선택 |
+| `bmv-commit` | 커밋 | 제목 태그, 본문 항목, 트레일러 금지 |
+| `bmv-parallel` | 여러 역할로 나누는 작업, 병렬 실행·병합 | 역할별 분해, 실행 방식, worktree 격리, 병합 순서 |
 
 ## 역할과 소유 범위
 
-혼자 진행하며 작업을 역할 관점으로 나눈다. 역할의 공통 행동은 `.codex/agents/bmv-<역할>.md`가 소유하고, 이 표는 각 역할이 쓸 수 있는 경로를 소유한다. 표 밖 경로가 필요하면 소유 역할에 요청한다. 실행 방식과 병합은 `parallel` skill을 따른다.
+혼자 진행하며 작업을 역할 관점으로 나눈다. 역할의 공통 행동은 `.codex/agents/bmv-<역할>.md`가 소유하고, 이 표는 각 역할이 쓸 수 있는 경로를 소유한다. 표 밖 경로가 필요하면 소유 역할에 요청한다. 실행 방식과 병합은 `bmv-parallel` skill을 따른다.
 
 | 역할 | agent | 쓰기 범위 | 주 입력 |
 |---|---|---|---|
@@ -94,10 +94,10 @@ Claude  → CLAUDE.md (symlink) → AGENTS.md → .claude/skills/<skill>/SKILL.m
 1. **범위 분리.** 동작 변경 / 구조 변경 / 파라미터 튜닝 / 문서 변경 중 무엇인지, 실기기 확인이 필요한지.
 2. **문서 선택.** `AGENTS.md` 작업 유형별 필독 표에 따라 소유 문서만 읽는다.
 3. **구현 근거 조사.** 문서보다 코드 우선. 상수 값은 `Model/` 파일의 `static let`이 정본.
-4. **계층 결정.** `mvvm-architecture`로 위치를 정하고, `test-policy`로 검증 계층을 정한다.
+4. **계층 결정.** `bmv-mvvm`로 위치를 정하고, `bmv-testing`로 검증 계층을 정한다.
 5. **코드·문서 동시 변경.** 파라미터가 바뀌면 `DESIGN.md`, 파일이 옮겨지면 `folder-structure.md`, LLM 제안을 고쳤으면 `LLM_REPORT.md`.
 6. **검증.** `xcodebuild test`, 컴파일, `pnpm check`, 런타임 변경 시 실기기 매트릭스.
-7. **커밋.** `git-commit` 규칙. 검증 결과와 미검증 항목을 본문에.
+7. **커밋.** `bmv-commit` 규칙. 검증 결과와 미검증 항목을 본문에.
 8. **인계.** 세션을 끝낼 때 `NEXT_SESSION.md`에 다음 순서(사용자 확인 / 에이전트 할 일)만 남기고 끝낸 항목은 지운다. 상태와 완료 조건은 소유 문서가 가진다.
 
 ## 자동 검증 체계
@@ -118,13 +118,13 @@ View·ViewModel 타입과 Model 객체(class·actor) 목록은 각 폴더의 최
 | hook | 검사 |
 | --- | --- |
 | `pre-commit` | `pnpm check` 실행, 실패하면 커밋 중단 |
-| `commit-msg` | 제목 `<type>: <요약> [<주체>]`(주체 `llm`·`human`·`llm+human`), 본문 존재, `Co-Authored-By`·`Claude-Session` 트레일러 금지 (`git-commit` skill). `Merge`·`Revert`·`fixup!`·`squash!` 제목은 건너뜀 |
+| `commit-msg` | 제목 `<type>: <요약> [<주체>]`(주체 `llm`·`human`·`llm+human`), 본문 존재, `Co-Authored-By`·`Claude-Session` 트레일러 금지 (`bmv-commit` skill). `Merge`·`Revert`·`fixup!`·`squash!` 제목은 건너뜀 |
 
 단위 테스트와 컴파일은 시간이 걸려 hook에 넣지 않는다. 검사는 grep 기반이다. 간접 참조, 의미적 위반, 큐 밖에서의 상태 접근은 잡지 못한다 — 그것은 `TECH_RULES.md` 금지 표와 리뷰가 담당한다.
 
 ## 현재 한계
 
-- CI가 없다. 구조 검사와 커밋 메시지 검사는 hook이 강제하지만 hook은 클론마다 설치해야 하고 `--no-verify`로 우회된다. 단위 테스트·컴파일은 `git-commit` skill의 절차에 의존한다.
+- CI가 없다. 구조 검사와 커밋 메시지 검사는 hook이 강제하지만 hook은 클론마다 설치해야 하고 `--no-verify`로 우회된다. 단위 테스트·컴파일은 `bmv-commit` skill의 절차에 의존한다.
 - 단위 테스트는 Model 계층만 대상이다. ViewModel 상태 전이와 세션 lifecycle은 실기기 수동에 의존한다.
 - 실기기 검증 결과는 커밋 본문과 `docs/DEVELOPMENT.md` 매트릭스 형식에 의존한다. 별도 로그 문서는 없다.
 - `last_verified`는 사람이 적는 날짜이며 만료 검사는 없다.

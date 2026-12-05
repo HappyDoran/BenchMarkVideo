@@ -189,7 +189,7 @@ xcrun devicectl device install app --device <CoreDevice 식별자> \
 
 패널 머리글이 `Release(-O) · 진단 ON`으로 바뀌어 녹화에서 Debug 계측 영상과 구분된다.
 
-코드를 바꾼 뒤 아래 셋을 모두 통과해야 완료다. 계층 선택 기준은 `.codex/skills/test-policy/SKILL.md`.
+코드를 바꾼 뒤 아래 셋을 모두 통과해야 완료다. 계층 선택 기준은 `.codex/skills/bmv-testing/SKILL.md`.
 
 ```bash
 # 1. 단위 테스트 (Model 순수 로직·ViewModel 상태 전이, 시뮬레이터) — 41건
@@ -215,7 +215,7 @@ pnpm check
 
 Node·pnpm 버전은 `mise.toml`·`.node-version`이 고정하며 검사 도구로만 쓰고 앱 빌드에는 관여하지 않는다.
 
-**git hooks (클론 후 한 번).** `pnpm install`의 `prepare`가 `core.hooksPath`를 `.githooks`로 설정한다. pre-commit이 `pnpm structure:check`와 `pnpm test:harness`를, commit-msg가 `scripts/check-commit.mjs`로 커밋 규칙(본문 필수, 제목 `<type>: <요약> [<주체>]`, AI 트레일러 금지 — `.codex/skills/git-commit/SKILL.md`)을 검사한다. `Merge`·`Revert`·`fixup!`·`squash!` 제목은 git이 만드는 메시지라 검사하지 않는다. hook은 `--no-verify`로 우회할 수 있으므로 단위 테스트와 컴파일은 위 명령으로 따로 돌린다.
+**git hooks (클론 후 한 번).** `pnpm install`의 `prepare`가 `core.hooksPath`를 `.githooks`로 설정한다. pre-commit이 `pnpm structure:check`와 `pnpm test:harness`를, commit-msg가 `scripts/check-commit.mjs`로 커밋 규칙(본문 필수, 제목 `<type>: <요약> [<주체>]`, AI 트레일러 금지 — `.codex/skills/bmv-commit/SKILL.md`)을 검사한다. `Merge`·`Revert`·`fixup!`·`squash!` 제목은 git이 만드는 메시지라 검사하지 않는다. hook은 `--no-verify`로 우회할 수 있으므로 단위 테스트와 컴파일은 위 명령으로 따로 돌린다.
 
 ## 실기기 수동 검증 매트릭스
 

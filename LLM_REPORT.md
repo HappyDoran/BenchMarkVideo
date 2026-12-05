@@ -55,7 +55,7 @@
 - **재발 방지**: 구조 검사(당시 check-structure.sh, 현 `scripts/check-swift.sh`)가 View의 Model 객체 참조, Model의 UI 프레임워크 import, `nonisolated` 누락을 grep으로 검사. 같은 스크립트가 이 리포트의 옛 경로(`Scan/…`, `Minimap/…`)도 잡아냈다.
 
 ### 사례 5 — 단위 테스트를 "도입 조건부"로 미룬 정책 기각 (정책 수정, 사람 결정)
-- **무엇**: LLM이 `test-policy`를 쓰면서 XCTest 타깃을 "파라미터 두 번째 수정 또는 좌표 버그 발견 시" 도입하는 조건부로 미뤘다. 요청받지 않은 범위를 늘리지 않으려는 판단이었다.
+- **무엇**: LLM이 `test-policy`(현 `bmv-testing`)를 쓰면서 XCTest 타깃을 "파라미터 두 번째 수정 또는 좌표 버그 발견 시" 도입하는 조건부로 미뤘다. 요청받지 않은 범위를 늘리지 않으려는 판단이었다.
 - **왜 틀렸나**: 요구사항에 테스트가 포함되는 상황에서 "도입 조건"은 곧 요구사항 미충족이다. 사람이 문서 완성도를 묻는 질문에 LLM 스스로 이 점을 지적했고, 사람이 적용을 결정.
 - **수정**: `BenchMarkVideoTests` 타깃과 공유 scheme을 `project.pbxproj`에 추가하고 Model 계층 테스트 14건 작성(좌표 규약·버퍼 필터·격자 분기·crop). 첫 실행에서 전부 통과. `test-policy`를 "Model 순수 로직은 테스트 필수"로 개정하고 구조 검사(당시 check-structure.sh, 현 `scripts/check-swift.sh`)가 세 Model 타입의 테스트 파일 존재를 검사.
 

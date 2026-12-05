@@ -6,7 +6,7 @@ last_verified: 2026-12-06
 
 # 현재 폴더 구성 스냅샷
 
-파일을 추가·이동·삭제하면 이 문서를 같은 커밋에서 갱신한다. 배치 규칙 자체는 `.codex/skills/mvvm-architecture/SKILL.md`가 소유하고, 규칙 위반은 `scripts/check-swift.sh`가 잡는다. 이 문서는 "지금 무엇이 어디 있는가"만 적는다.
+파일을 추가·이동·삭제하면 이 문서를 같은 커밋에서 갱신한다. 배치 규칙 자체는 `.codex/skills/bmv-mvvm/SKILL.md`가 소유하고, 규칙 위반은 `scripts/check-swift.sh`가 잡는다. 이 문서는 "지금 무엇이 어디 있는가"만 적는다.
 
 ```
 .
@@ -25,11 +25,16 @@ last_verified: 2026-12-06
 │   ├── spec/requirements.md              # 요구사항 번호·문서 구성 요약
 │   └── spec/gap-analysis.md              # 요구사항 대비 갭 분석·보완 백로그
 ├── .codex/skills/                    # canonical skill (Codex 진입)
-│   ├── mvvm-architecture/SKILL.md
-│   ├── test-policy/SKILL.md
-│   ├── git-commit/SKILL.md
-│   └── parallel/SKILL.md             # 역할 분해·병렬 실행·병합
-├── .claude/skills/<name>/SKILL.md -> ../../../.codex/skills/<name>/SKILL.md
+│   ├── bmv-mvvm/SKILL.md             # MVVM 배치·의존·테스트 대상
+│   ├── bmv-testing/SKILL.md          # 검증 계층·테스트 필수 대상
+│   ├── bmv-structure/SKILL.md        # 파일·폴더·타깃 배치, 의존 경계
+│   ├── bmv-doc-policy/SKILL.md       # 문서·skill·역할 생성 판단
+│   ├── bmv-review/SKILL.md           # 완료 전 검토
+│   ├── bmv-commit/SKILL.md           # 커밋 제목 태그·본문·트레일러 금지
+│   ├── bmv-spec-intake/SKILL.md      # 요구사항 정의 수령·개정
+│   ├── bmv-backlog/SKILL.md          # 갭 분석 백로그 착수·완료
+│   └── bmv-parallel/SKILL.md         # 역할 분해·병렬 실행·병합
+├── .claude/skills/bmv-<name>/SKILL.md -> ../../../.codex/skills/bmv-<name>/SKILL.md
 ├── .codex/agents/bmv-<역할>.md       # canonical 역할 정의 (planner·designer·frontend·backend·prompt-engineer)
 ├── .claude/agents/bmv-<역할>.md -> ../../.codex/agents/bmv-<역할>.md
 ├── package.json                      # 구조 검사·harness 테스트 script만 (앱 빌드와 무관). mise.toml·.node-version이 Node·pnpm 버전 고정
@@ -94,4 +99,4 @@ last_verified: 2026-12-06
 
 - `MinimapSnapshot`·`ScanEvent`·`ScanOutput`·`ColoredMesh`·`GridPointCloud`는 `Model/`에 정의된 값 타입이지만 `View/`·`ViewModel/`이 직접 읽는다. 불변 `Sendable`이므로 허용 (`TECH_RULES.md` 금지 표의 예외 항목).
 - `ARPreviewView`는 `ARSession` 타입을 콜백 시그니처에 쓰기 위해 `ARKit`을 import한다. Model 객체를 참조하지는 않는다.
-- 테스트는 Model 계층과 `ScanViewModel`(출력 반영·상태 전이)만 대상이다. View 테스트는 없다 — `.codex/skills/test-policy/SKILL.md`.
+- 테스트는 Model 계층과 `ScanViewModel`(출력 반영·상태 전이)만 대상이다. View 테스트는 없다 — `.codex/skills/bmv-testing/SKILL.md`.

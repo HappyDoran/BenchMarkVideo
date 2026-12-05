@@ -30,10 +30,10 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 | 요구사항 대비 갭 분석, 보완 백로그와 우선순위, 선택 항목 후보 | `docs/spec/gap-analysis.md` | 백로그 항목 완료, 실기기 검증으로 판정 변경, 재점검 |
 | 설계 판단 근거 (MVVM 채택, 시각화 방식, 격자·스로틀·필터 파라미터) | `DESIGN.md` | 구조 판단 또는 파이프라인 파라미터 변경 |
 | 참고 영상 관찰과 현재 구현 범위 차이 | `DESIGN.md` §11 | 참고 영상 재분석, 요구사항 변경 |
-| MVVM 계층 배치 규칙과 허용 의존 방향 | `.codex/skills/mvvm-architecture/SKILL.md` | 계층 규칙, 허용 import 변경 |
+| MVVM 계층 배치 규칙과 허용 의존 방향 | `.codex/skills/bmv-mvvm/SKILL.md` | 계층 규칙, 허용 import 변경 |
 | 현재 폴더·파일 책임 스냅샷 | `docs/architecture/folder-structure.md` | 파일 추가·이동·삭제 |
-| 검증 계층 (단위 테스트·컴파일·구조 검사·실기기 매트릭스)과 테스트 필수 대상 | `.codex/skills/test-policy/SKILL.md` | 테스트 계층·필수 대상·실행 명령 변경 |
-| 커밋 제목·본문·작성 주체 표기 규칙 | `.codex/skills/git-commit/SKILL.md` | 표기·본문 규칙 변경 |
+| 검증 계층 (단위 테스트·컴파일·구조 검사·실기기 매트릭스)과 테스트 필수 대상 | `.codex/skills/bmv-testing/SKILL.md` | 테스트 계층·필수 대상·실행 명령 변경 |
+| 커밋 제목·본문·작성 주체 표기 규칙 | `.codex/skills/bmv-commit/SKILL.md` | 표기·본문 규칙 변경 |
 | LLM 활용 기록 (도구, 역할 구분, 기각·수정 사례, 프롬프트) | `LLM_REPORT.md` | LLM 제안을 기각·수정한 즉시 |
 | AI Agent 작업 지원 체계 | `docs/AI_AGENT_HARNESS.md` | 진입점, 문서 소유권, skill, 검사 흐름 변경 |
 | 다음 세션에 이어서 할 순서 (상태는 `docs/spec/gap-analysis.md`·`docs/DEVELOPMENT.md`) | `NEXT_SESSION.md` | 세션 종료 시 다음 할 일 변경 |
@@ -50,13 +50,13 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 
 | 작업 | 시작 전 읽는 문서 |
 | --- | --- |
-| 모든 코드 변경 | `TECH_RULES.md`, `.codex/skills/test-policy/SKILL.md` |
-| 파일 추가·이동, 리팩토링 | `.codex/skills/mvvm-architecture/SKILL.md`, `docs/architecture/folder-structure.md` |
+| 모든 코드 변경 | `TECH_RULES.md`, `.codex/skills/bmv-testing/SKILL.md` |
+| 파일 추가·이동, 리팩토링 | `.codex/skills/bmv-mvvm/SKILL.md`, `docs/architecture/folder-structure.md` |
 | 파이프라인 파라미터(격자·스로틀·높이 밴드·샘플링) 튜닝 | `DESIGN.md`, `TECH_RULES.md` 좌표계 절 |
 | 실기기 검증 결과·요구사항 상태 반영 | `docs/spec/requirements.md`, `docs/spec/gap-analysis.md`, `docs/DEVELOPMENT.md` 체크리스트·수동 검증 절, `LLM_REPORT.md`, `DESIGN.md` |
 | 문서·Agent 체계 변경 | `docs/AI_AGENT_HARNESS.md`, 이 문서의 문서 추가 규칙 |
 | 역할을 지정받은 작업 | `.codex/agents/bmv-<역할>.md`, `docs/AI_AGENT_HARNESS.md` 역할 표 |
-| 여러 역할로 나누는 작업 | `.codex/skills/parallel/SKILL.md` |
+| 여러 역할로 나누는 작업 | `.codex/skills/bmv-parallel/SKILL.md` |
 
 ## 절대 금지 (이 문서가 소유)
 
@@ -79,8 +79,8 @@ LiDAR(sceneDepth) 기반 실시간 공간 스캔 + occupancy grid 미니맵 iOS 
 
 1. 시작 전에 범위를 나눈다 — 동작 변경인지, 구조 변경인지, 파라미터 튜닝인지, 실기기 확인이 필요한지.
 2. 변경 범위의 소유 문서만 읽는다. 전부 읽지 않는다.
-3. 코드를 바꾸는 모든 작업은 `.codex/skills/test-policy/SKILL.md`를 적용한다 — Model 순수 로직은 `BenchMarkVideoTests/`에 테스트를 함께 두고, `xcodebuild test`와 `pnpm check`를 통과시키고, 런타임 동작이 바뀌면 실기기 수동 매트릭스를 남긴다.
+3. 코드를 바꾸는 모든 작업은 `.codex/skills/bmv-testing/SKILL.md`를 적용한다 — Model 순수 로직은 `BenchMarkVideoTests/`에 테스트를 함께 두고, `xcodebuild test`와 `pnpm check`를 통과시키고, 런타임 동작이 바뀌면 실기기 수동 매트릭스를 남긴다.
 4. 사실이 바뀌면 문서 맵의 소유 문서를 같은 커밋에서 갱신하고 `last_verified`를 갱신 날짜로 맞춘다.
-5. 커밋은 의미 단위. 제목 끝에 작성 주체 `[llm]`/`[human]`/`[llm+human]`을 표기하고 본문에 사유와 검증을 남긴다 (`.codex/skills/git-commit/SKILL.md`). `.githooks/`를 설치했으면 commit-msg hook이 이 형식을, pre-commit hook이 구조 검사를 강제한다.
+5. 커밋은 의미 단위. 제목 끝에 작성 주체 `[llm]`/`[human]`/`[llm+human]`을 표기하고 본문에 사유와 검증을 남긴다 (`.codex/skills/bmv-commit/SKILL.md`). `.githooks/`를 설치했으면 commit-msg hook이 이 형식을, pre-commit hook이 구조 검사를 강제한다.
 6. 완료 보고에는 실행한 검증과 실행하지 못한 검증을 구분해 적는다.
 7. 세션을 끝낼 때 `NEXT_SESSION.md`에 다음 순서만 남기고 끝낸 항목은 지운다(상태는 소유 문서에 기록).

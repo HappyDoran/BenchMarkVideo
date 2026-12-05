@@ -30,7 +30,7 @@ ARView(RealityKit) ─ session ─► ARSessionManager (delegateQueue: scan.proc
 
 ### 1.1 아키텍처: MVVM 계층 폴더링
 
-**결정.** 소스를 `App / Model / ViewModel / View` 네 폴더로 나누고, 의존 방향을 `View → ViewModel → Model` 단방향으로 고정한다. 배치 규칙은 `.codex/skills/mvvm-architecture/SKILL.md`.
+**결정.** 소스를 `App / Model / ViewModel / View` 네 폴더로 나누고, 의존 방향을 `View → ViewModel → Model` 단방향으로 고정한다. 배치 규칙은 `.codex/skills/bmv-mvvm/SKILL.md`.
 
 **이유.**
 

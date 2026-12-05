@@ -2,7 +2,7 @@ import simd
 import XCTest
 @testable import BenchMarkVideo
 
-/// 출력 반영(`apply`·`handle`)과 제어 메서드·전체화면 상태 전이만 검증 — test-policy 전환 조건(분기 4개) 충족으로 개방.
+/// 출력 반영(`apply`·`handle`)과 제어 메서드·전체화면 상태 전이만 검증 — bmv-testing 전환 조건(분기 4개) 충족으로 개방.
 /// ARSession은 attach하지 않으므로 세션 부작용 없이 순수 상태 전이만 돈다.
 @MainActor
 final class ScanViewModelTests: XCTestCase {

@@ -1,0 +1,1 @@
+../../../.codex/skills/bmv-doc-policy/SKILL.md

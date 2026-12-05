@@ -1,1 +1,0 @@
-../../../.codex/skills/git-commit/SKILL.md

@@ -1,1 +1,0 @@
-../../../.codex/skills/mvvm-architecture/SKILL.md

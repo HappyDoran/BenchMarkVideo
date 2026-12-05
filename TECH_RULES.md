@@ -42,7 +42,7 @@ last_verified: 2026-12-06
 
 ## 4. 아키텍처
 
-MVVM 계층 폴더링. 배치 규칙과 허용 의존 방향은 `.codex/skills/mvvm-architecture/SKILL.md`, 채택 근거는 `DESIGN.md` 1.1절이 소유한다. 여기서는 상위 원칙만 못박는다:
+MVVM 계층 폴더링. 배치 규칙과 허용 의존 방향은 `.codex/skills/bmv-mvvm/SKILL.md`, 채택 근거는 `DESIGN.md` 1.1절이 소유한다. 여기서는 상위 원칙만 못박는다:
 
 - 의존 방향은 `View → ViewModel → Model` 단방향. View가 Model 객체를 직접 호출하지 않는다.
 - 계층 경계 = 격리 경계. ViewModel은 MainActor, Model은 `scan.processing` 큐. 두 경계를 넘는 값은 `Sendable` 불변 타입이어야 한다.
@@ -80,7 +80,7 @@ ARView(RealityKit) ─ session ─► ARSessionManager (delegateQueue: scan.proc
 
 ## 6. 검증
 
-`docs/DEVELOPMENT.md` 검증 절의 명령(단위 테스트, 컴파일, 구조 검사)을 전부 통과해야 완료다. 런타임 동작 변경은 실기기 수동 확인을 병행하고 결과를 완료 보고에 남긴다. 검증 계층 선택 기준은 `.codex/skills/test-policy/SKILL.md`.
+`docs/DEVELOPMENT.md` 검증 절의 명령(단위 테스트, 컴파일, 구조 검사)을 전부 통과해야 완료다. 런타임 동작 변경은 실기기 수동 확인을 병행하고 결과를 완료 보고에 남긴다. 검증 계층 선택 기준은 `.codex/skills/bmv-testing/SKILL.md`.
 
 ## 7. 보고 규칙
 

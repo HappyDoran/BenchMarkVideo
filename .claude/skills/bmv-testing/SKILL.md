@@ -1,0 +1,1 @@
+../../../.codex/skills/bmv-testing/SKILL.md

@@ -1,0 +1,1 @@
+../../../.codex/skills/bmv-commit/SKILL.md
