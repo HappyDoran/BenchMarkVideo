@@ -1,0 +1,10 @@
+{
+  "version": "2.1.0",
+  "files": {
+    "scripts/check-secrets.mjs": "346170dbeea71403a361df8882018e3e79d3f20ea926a0986e0bf2871f3e7894",
+    "scripts/install-hooks.mjs": "542cfd575aaeed76dea054c19bb68430cb28de360de4e1d2214dd8c4d1f075ef",
+    ".githooks/commit-msg": "355a643f64164cf6d1353d1f1f69c7b36a694887008908fcb29a89f678b38b30",
+    "tests/harness/secrets.test.mjs": "2e1b5df6da72ce7847c364d7a228b9f20fe6e9f51c8da5920adf8db0a3fe02a9",
+    ".githooks/pre-commit": "fd7dcb214d69ddaed8ce4a5a7f0de61c2846421fd564f790177b4abd292f0b04"
+  }
+}
