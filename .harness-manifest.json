@@ -1,10 +1,39 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
+  "modules": [
+    "core",
+    "stack/swift-mvvm",
+    "spec/given",
+    "spec/common",
+    "team/solo"
+  ],
+  "vars": {
+    "SLUG": "bmv",
+    "REQ_DOC": "docs/spec/requirements.md",
+    "APP": "BenchMarkVideo"
+  },
   "files": {
+    "scripts/check-structure.mjs": "66aef4a6d57cfb27bbd1a5095681f8ab44817c7b6127b2fdff367834d75513c8",
+    "scripts/check-commit.mjs": "50f0bcc5a8174a5def1710927373115740e63a45cc8ed6450245ee5330644869",
     "scripts/check-secrets.mjs": "346170dbeea71403a361df8882018e3e79d3f20ea926a0986e0bf2871f3e7894",
     "scripts/install-hooks.mjs": "542cfd575aaeed76dea054c19bb68430cb28de360de4e1d2214dd8c4d1f075ef",
+    ".githooks/pre-commit": "fd7dcb214d69ddaed8ce4a5a7f0de61c2846421fd564f790177b4abd292f0b04",
     ".githooks/commit-msg": "355a643f64164cf6d1353d1f1f69c7b36a694887008908fcb29a89f678b38b30",
+    "tests/harness/structure.test.mjs": "d388ac9943333ddabba9bff86647bd920626d85dbdc4a82de8fd4684a453de9b",
     "tests/harness/secrets.test.mjs": "2e1b5df6da72ce7847c364d7a228b9f20fe6e9f51c8da5920adf8db0a3fe02a9",
-    ".githooks/pre-commit": "fd7dcb214d69ddaed8ce4a5a7f0de61c2846421fd564f790177b4abd292f0b04"
+    ".codex/skills/bmv-commit/SKILL.md": "d5d1a4515c5088fbd71a9ab4b8ec5b92e464bc7499f938e13171cb33b516fb8c",
+    ".codex/skills/bmv-doc-policy/SKILL.md": "4070ff643ea94c283e890972555de222e9bb30081dc8100caee4bab0fc00490f",
+    ".codex/skills/bmv-review/SKILL.md": "0c16ff19088cb463b2ea5a049f320ae911017962a63c8f071bfa66e1af673eb3",
+    ".codex/skills/bmv-structure/SKILL.md": "9b46317a300e8f96e020a02e4d8b0dcea9e95e06575e2dec5319ace431e52508",
+    ".codex/skills/bmv-testing/SKILL.md": "5cc19d8d118d6a9ff3f5909f3e65d3846d5db0e3c40385690d9e94e375a3ef35",
+    ".codex/skills/bmv-mvvm/SKILL.md": "5a4d48205e2ca52300d0bdc70f218e195bf331875b4c0a515e164edd54bd6cf4",
+    ".codex/skills/bmv-spec-intake/SKILL.md": "96da75767848864b1ba036c5b96a8473da27f6424417d660cc138042629c000b",
+    ".codex/skills/bmv-backlog/SKILL.md": "2c2da7ff994e5c0cc3938e74081846caa4c42b02f5b15989dfe677c1f8f8d1a3",
+    ".codex/skills/bmv-parallel/SKILL.md": "9221b321ba30b120f887455e9d37ff63a3f93a95bc0f12ebe044bc3bb7b2d173",
+    ".codex/agents/bmv-backend.md": "2b7db7ad75c20b099fb3b57b6f467059edcca08ca18326857905cdb402ee8244",
+    ".codex/agents/bmv-designer.md": "f05c715a7a543064502e299a4e456ea4c12ceaafc1f07488916544f41a29ad1d",
+    ".codex/agents/bmv-frontend.md": "3cd54809b3c81bbeb283eed54c3ef634a9e2e7640660e13920119f9f08f98ac1",
+    ".codex/agents/bmv-planner.md": "fcd58ca67f260aca5355b5190be75c3abb7206282940c1f2796513763c7f68cc",
+    ".codex/agents/bmv-prompt-engineer.md": "52b47c8c5923186dcd942735e70e273258b4506acfb2c9ad58d0c1519ce39f65"
   }
 }

@@ -87,9 +87,34 @@ export function frontmatterErrors(root, extraRuleDocs = []) {
     const meta = parseFrontmatter(readFileSync(join(root, '.codex/skills', name, 'SKILL.md'), 'utf8'));
     if (meta?.name !== name || !meta.description) errors.push(`.codex/skills/${name}: name(디렉터리와 같음)·description이 필요합니다.`);
   }
-  for (const file of list(join(root, '.codex/agents'))) {
+  for (const file of list(join(root, '.codex/agents')).filter(name => extname(name) === '.md')) {
     const meta = parseFrontmatter(readFileSync(join(root, '.codex/agents', file), 'utf8'));
     if (meta?.name !== file.replace(/\.md$/, '') || !meta.description) errors.push(`.codex/agents/${file}: name(파일명과 같음)·description이 필요합니다.`);
+  }
+  return errors;
+}
+
+// Claude와 Codex가 같은 skill·역할로 돌게 한다. Claude 쪽은 .codex 원본의 symlink만 두고(위 symlink 검사),
+// Codex가 읽는 역할 TOML(.codex/agents/<이름>.toml)은 같은 이름의 md에서 만든 내용과 같아야 한다. 생성 규칙은 공통 작업 틀의 sync와 같다.
+export function codexAgentToml(source) {
+  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
+  const meta = Object.fromEntries((match?.[1] ?? '').split('\n').map(line => /^([\w-]+):\s*(.*)$/.exec(line)).filter(Boolean).map(([, key, value]) => [key, value.trim()]));
+  return [`name = ${JSON.stringify(meta.name ?? '')}`, `description = ${JSON.stringify(meta.description ?? '')}`,
+    `developer_instructions = ${JSON.stringify((match?.[2] ?? source).trim())}`].join('\n') + '\n';
+}
+export function parityErrors(root) {
+  const errors = [];
+  const agents = list(join(root, '.codex/agents'));
+  for (const file of agents.filter(name => extname(name) === '.md')) {
+    const toml = join(root, '.codex/agents', file.replace(/\.md$/, '.toml'));
+    if (!existsSync(toml) || readFileSync(toml, 'utf8') !== codexAgentToml(readFileSync(join(root, '.codex/agents', file), 'utf8'))) errors.push(`.codex/agents/${file}: Codex 역할 TOML이 없거나 md와 다릅니다(공통 작업 틀 sync로 다시 만든다).`);
+  }
+  for (const file of agents.filter(name => extname(name) === '.toml')) if (!agents.includes(file.replace(/\.toml$/, '.md'))) errors.push(`.codex/agents/${file}: 짝인 md가 없습니다.`);
+  for (const [dir, nested] of [['.claude/skills', 'SKILL.md'], ['.claude/agents', '']]) {
+    for (const name of list(join(root, dir)).filter(name => !name.startsWith('.'))) {
+      const path = join(root, dir, name, nested);
+      if (!lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink() || !readlinkSync(path).includes('.codex/')) errors.push(`${dir}/${name}: Claude 전용 항목입니다. .codex에 원본을 두고 symlink로 연결해야 Codex도 같은 규칙을 씁니다.`);
+    }
   }
   return errors;
 }
@@ -148,12 +173,12 @@ export function checkRepository(root, config) {
   const links = [['CLAUDE.md', 'AGENTS.md']];
   for (const owner of Object.keys(config.graph ?? {})) if (existsSync(join(root, owner, 'AGENTS.md'))) links.push([`${owner}/CLAUDE.md`, `${owner}/AGENTS.md`]);
   for (const name of list(join(root, '.codex/skills'))) links.push([`.claude/skills/${name}/SKILL.md`, `.codex/skills/${name}/SKILL.md`]);
-  for (const name of list(join(root, '.codex/agents'))) links.push([`.claude/agents/${name}`, `.codex/agents/${name}`]);
+  for (const name of list(join(root, '.codex/agents')).filter(name => extname(name) === '.md')) links.push([`.claude/agents/${name}`, `.codex/agents/${name}`]);
   for (const [path, canonical] of links) {
     const absolute = join(root, path);
     if (!existsSync(absolute) || !lstatSync(absolute).isSymbolicLink() || resolve(dirname(absolute), readlinkSync(absolute)) !== resolve(root, canonical)) errors.push(`${path}: ${canonical}의 symlink가 필요합니다.`);
   }
-  errors.push(...frontmatterErrors(root, config.ruleDocs), ...specVersionErrors(root), ...inlinePathErrors(root, config.sourceRoots));
+  errors.push(...frontmatterErrors(root, config.ruleDocs), ...specVersionErrors(root), ...inlinePathErrors(root, config.sourceRoots), ...parityErrors(root));
   for (const path of walk(root)) {
     if (extname(path) !== '.md') continue;
     // 기록본은 당시 본문을 그대로 두므로 링크를 검사하지 않는다.
